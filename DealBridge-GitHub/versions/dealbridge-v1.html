@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBridge — Collaboration Deal Card</title>
+<style>
+:root{--ink:#17211d;--muted:#65736c;--line:#e1e8e3;--green:#176b4b;--soft:#f3f7f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:850px;margin:36px auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--green)}.tag{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 10px 35px #14251a0a}
+h1{font-size:25px;letter-spacing:-.7px;margin:0 0 5px}p.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:14px;margin:25px 0 13px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}
+label{font-size:13px;font-weight:650;color:#34443b}input,textarea{width:100%;border:1px solid #d7e0da;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4b16}textarea{min-height:82px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+#preview{display:none;margin-top:20px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px}
+#preview h2{margin-top:0}.item{margin:13px 0}.item b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+.notice{font-size:12px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.wrap{margin:18px auto}}
+@media print{body{background:white}.top,.form-area,.actions,.notice{display:none!important}.wrap{margin:0;max-width:none;padding:0}.panel{border:0;box-shadow:none}#preview{display:block!important;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="brand">Deal<span>Bridge</span></div><div class="tag">COLLABORATION DEAL CARD · PROTOTYPE V1</div></div><div class="tag">GROUP 7 · CREATIVE BRIDGE</div></div>
+  <main class="panel">
+    <div class="form-area">
+      <h1>Create a collaboration deal</h1>
+      <p class="sub">Record the key terms in plain language so both parties can review them before work begins.</p>
+      <h2>01 — PEOPLE AND CAMPAIGN</h2>
+      <div class="grid">
+        <div class="field"><label for="brand">Brand / business name *</label><input id="brand" placeholder="e.g. Acity Apparel" required></div>
+        <div class="field"><label for="creator">Creator name *</label><input id="creator" placeholder="e.g. Ama Creates" required></div>
+        <div class="field wide"><label for="campaign">Campaign name or description</label><input id="campaign" placeholder="e.g. December product promotion"></div>
+      </div>
+      <h2>02 — WORK AND DELIVERABLES</h2>
+      <div class="grid">
+        <div class="field wide"><label for="deliverables">What must the creator produce? *</label><textarea id="deliverables" placeholder="e.g. 2 TikTok videos and 3 Instagram stories"></textarea></div>
+        <div class="field"><label for="deadline">Content delivery deadline</label><input id="deadline" placeholder="e.g. 20 December 2026"></div>
+      </div>
+      <h2>03 — PAYMENT AND COMPENSATION</h2>
+      <div class="grid">
+        <div class="field"><label for="payment">Agreed compensation</label><input id="payment" placeholder="e.g. GHS 500 or free products"></div>
+        <div class="field"><label for="paymentDate">Payment date or milestones</label><input id="paymentDate" placeholder="e.g. 50% upfront, 50% after delivery"></div>
+      </div>
+      <h2>04 — CONTENT AND APPROVAL</h2>
+      <div class="grid">
+        <div class="field"><label for="approval">Content approval process</label><textarea id="approval" placeholder="e.g. Brand reviews draft before publication"></textarea></div>
+        <div class="field"><label for="usage">How may the brand use the content?</label><textarea id="usage" placeholder="e.g. Reposting on official social pages for 3 months"></textarea></div>
+      </div>
+      <h2>05 — ENDING THE COLLABORATION</h2>
+      <div class="field"><label for="ending">Ending or cancellation arrangements</label><textarea id="ending">Either party may end the collaboration by notifying the other party. Any outstanding work or payment should be discussed and recorded.</textarea></div>
+      <div class="actions">
+        <button class="primary" id="generate">Generate deal summary</button>
+        <button class="secondary" id="reset" type="button">Reset form</button>
+      </div>
+    </div>
+    <section id="preview" aria-live="polite">
+      <h2>DEAL SUMMARY — FOR BOTH PARTIES TO REVIEW</h2>
+      <h1 id="pCampaign">Collaboration</h1>
+      <div class="item"><b>Parties</b><span id="pParties"></span></div>
+      <div class="item"><b>Deliverables</b><span id="pDeliverables"></span></div>
+      <div class="item"><b>Compensation</b><span id="pPayment"></span></div>
+      <div class="item"><b>Payment schedule</b><span id="pPaymentDate"></span></div>
+      <div class="item"><b>Delivery deadline</b><span id="pDeadline"></span></div>
+      <div class="item"><b>Content approval</b><span id="pApproval"></span></div>
+      <div class="item"><b>Content usage</b><span id="pUsage"></span></div>
+      <div class="item"><b>Ending arrangements</b><span id="pEnding"></span></div>
+      <p class="notice">Review checklist: both parties should read every term, discuss anything unclear, and keep a copy of the final agreed version. This prototype records proposed terms; it does not independently verify consent, capture signatures, guarantee payment, or replace legal advice.</p>
+      <div class="actions"><button class="primary" id="download">Download summary (.txt)</button><button class="secondary" id="print">Print / Save as PDF</button></div>
+    </section>
+    <p class="notice">Prototype limitation: this is a local demonstration. It does not save information to a server, send the deal to another person, or record digital signatures. Use fictional information for demonstrations until the team has an appropriate privacy process.</p>
+  </main>
+</div>
+<script>
+const fields=['brand','creator','campaign','deliverables','payment','paymentDate','deadline','approval','usage','ending'];
+const get=id=>document.getElementById(id).value.trim();
+const val=(id)=>get(id)||'Not specified';
+let currentSummary='';
+document.getElementById('generate').addEventListener('click',()=>{
+  if(!get('brand')||!get('creator')||!get('deliverables')){alert('Please complete the brand name, creator name and deliverables.');return;}
+  const data={
+    pCampaign:val('campaign')==='Not specified'?'Collaboration':val('campaign'),
+    pParties:val('brand')+' and '+val('creator'),
+    pDeliverables:val('deliverables'),pPayment:val('payment'),pPaymentDate:val('paymentDate'),
+    pDeadline:val('deadline'),pApproval:val('approval'),pUsage:val('usage'),pEnding:val('ending')
+  };
+  Object.entries(data).forEach(([id,value])=>document.getElementById(id).textContent=value);
+  currentSummary='DEALBRIDGE — COLLABORATION DEAL CARD\n\n'+
+    'Campaign: '+data.pCampaign+'\nParties: '+data.pParties+'\nDeliverables: '+data.pDeliverables+
+    '\nCompensation: '+data.pPayment+'\nPayment schedule: '+data.pPaymentDate+'\nDeadline: '+data.pDeadline+
+    '\nContent approval: '+data.pApproval+'\nContent usage: '+data.pUsage+'\nEnding arrangements: '+data.pEnding+
+    '\n\nBoth parties should review and confirm the terms before work begins.\n'+
+    'This prototype does not independently verify consent or create a legally reviewed contract.';
+  document.getElementById('preview').style.display='block';
+  document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('download').addEventListener('click',()=>{
+  const blob=new Blob([currentSummary],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='DealBridge-deal-summary.txt';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('reset').addEventListener('click',()=>{
+  fields.forEach(id=>document.getElementById(id).value=id==='ending'?'Either party may end the collaboration by notifying the other party. Any outstanding work or payment should be discussed and recorded.':'');
+  document.getElementById('preview').style.display='none';currentSummary='';
+});
+</script>
+</body>
+</html>
